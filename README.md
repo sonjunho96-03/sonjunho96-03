@@ -1,84 +1,41 @@
-# 안녕하세요, 손준호입니다 👋
+<img src="./assets/junho.svg" width="100%" alt="Junho Son · Embedded Systems / On-device AI">
 
-현재 온디바이스 AI와 임베디드 소프트웨어 개발을 공부하고 있습니다.
+**안녕하세요, 손준호입니다.** STM32로 센서와 모터를 제어하고, Python으로 장비 상태를 확인하는 화면을 만듭니다.
 
-## 👨‍💻 About Me
+“마지막 한 대를 두 사람이 동시에 빌리면 어떻게 될까?”처럼 실제 사용 중에 생길 수 있는 문제를 찾아봅니다. TwinSight에서는 [두 번째 요청이 재고 확인 단계에서 멈추는 과정](https://github.com/sonjunho96-03/TwinSight/blob/main/docs/engineering.md#L19-L25)을 기록했습니다.
 
-- 온디바이스 AI SW 개발 과정 수강 중 (26.7 ~ 27.2 수료 예정)
-- C 기반 STM32 임베디드 시스템 설계 및 구현
-- 센서 데이터 수집·처리 및 UART / I2C / DMA 통신 학습
-- Bluetooth / Wi-Fi / TCP 기반 임베디드 시스템 통신 구현 경험
-- Python 기반 프로그램 및 PySide6 GUI 애플리케이션 개발
-- OpenCV와 YOLO를 활용한 컴퓨터 비전 학습
+## 주요 프로젝트
 
-## 🛠 Tech Stack
+### <img src="./assets/vision.svg" width="26" height="26" align="top" alt="">  [TwinSight](https://github.com/sonjunho96-03/TwinSight) · 실습 장비 대여·반납
 
-`C` `STM32` `STM32 HAL` `STM32CubeMX` `STM32CubeIDE`
-`I2C` `UART` `ADC` `DMA` `PWM`
-`TCP/IP` `Bluetooth` `Wi-Fi`
-`Raspberry Pi` `Linux`
-`Python` `PySide6` `OpenCV` `YOLO` `Git`
+카메라로 장비를 인식해 **누가 무엇을 빌렸고 언제까지 반납해야 하는지** 기록하는 시스템을 제안했습니다.
+로고와 웹 화면을 디자인하고, 회원가입·로그인과 반납 기한 관리를 구현했습니다. 팀원과 함께 SQLite 대여 기록에 회원 정보와 반납 예정일을 연결했습니다.
 
-## 📌 Project
+[시연 영상 · 1분 25초](https://github.com/sonjunho96-03/TwinSight/blob/main/docs/media/twinsight-demo.mp4)　·　[대여 확정 코드](https://github.com/sonjunho96-03/TwinSight/blob/main/app/v3.py#L279-L301)　·　[사진 91장 검증 결과](https://github.com/sonjunho96-03/TwinSight/blob/main/docs/validation.md)
 
-### [🏭 AI Vision 기반 품질 검사 및 자동 분류 시스템](https://github.com/Lucas-SJeong/AI_IOT_OBJECT_CLASSIFIER)
+### <img src="./assets/control.svg" width="26" height="26" align="top" alt="">  [Smart Factory](https://github.com/Lucas-SJeong/edge-ai-smart-factory) · AI 비전 검사와 자동 분류
 
-STM32, Raspberry Pi, Jetson Nano를 연동하여
-AI 비전 검사 결과에 따라 제품을 자동 분류하는 IoT 기반 품질 검사 시스템입니다.
+작업자 조작반과 분류 장치를 제어하는 **STM32 두 대의 펌웨어**를 작성했습니다.
+조작반은 중앙 제어기의 해제 응답을 받아야 비상 정지가 풀리도록 했고, 분류 장치는 검사 결과에 따라 PWM으로 서보 모터의 각도를 바꾸도록 했습니다.
 
-**담당 역할**
-- HMI용 STM32F411RE 펌웨어 설계 및 구현
-- Motion용 STM32F411RE 펌웨어 설계 및 구현
-- STM32CubeMX 기반 Pin / Peripheral 설정
-- HC-06 Bluetooth UART 통신 구현
-- ESP-01 Wi-Fi TCP 통신 구현
-- TIM4 PWM 기반 SG90 Servo Motor 제어
-- Raspberry Pi C Socket 기반 통신 연동 및 테스트
-- `T8_HMI`, `T8_MOTION`, `T8_CTRL` 노드 통합
+[비상 정지 해제 조건](https://github.com/Lucas-SJeong/edge-ai-smart-factory/blob/main/stm_board/assembly_hmi_stm32_1/Core/Src/hmi_main_final.c#L803-L818)　·　[서보 제어 코드](https://github.com/Lucas-SJeong/edge-ai-smart-factory/blob/main/stm_board/assembly_motion_stm32_2/Core/Src/motion_main_final.c#L576-L604)　·　[통합 PR](https://github.com/Lucas-SJeong/edge-ai-smart-factory/pull/2)
 
-**Tech**
-`STM32F411RE` `C` `STM32 HAL` `STM32CubeMX`
-`UART` `I2C` `ADC` `EXTI` `PWM`
-`HC-06` `ESP-01` `TCP/IP` `Raspberry Pi`
+### <img src="./assets/signal.svg" width="26" height="26" align="top" alt="">  [회전체 상태 모니터링](https://github.com/wooseokkim1992-byte/firmware_project) · 진동 감지와 모터 정지
 
----
+MPU6050의 3축 가속도에서 중력과 오프셋을 제거하고, 진동의 실효값(RMS)과 최댓값(Peak)을 계산했습니다.
+**정상·주의·위험**을 구분하는 로직을 구현하고, 위험 상태에서 릴레이가 모터를 정지시키는지 팀원들과 확인했습니다.
 
-### [⚙️ Bluetooth 기반 회전체 상태 모니터링 시스템](https://github.com/wooseokkim1992-byte/firmware_project)
+[진동 신호 처리](https://github.com/wooseokkim1992-byte/firmware_project/blob/main/control-stm32/MyApp/hw/sjh_driver/vibration.c#L416-L448)　·　[상태 판정 코드](https://github.com/wooseokkim1992-byte/firmware_project/blob/main/control-stm32/MyApp/hw/sjh_driver/vibration_state.c#L210-L310)　·　[센서 구현 PR](https://github.com/wooseokkim1992-byte/firmware_project/pull/2)
 
-STM32 2-Node 구조를 기반으로 회전체의 진동과 소음을 측정하고,
-이상 상태를 판정하여 원격 관제 및 안전 정지를 수행하는 임베디드 시스템입니다.
+### <img src="./assets/quiz.svg" width="26" height="26" align="top" alt="">  [Movie Poster Quiz](https://github.com/ruruo1385/mini_proj_one) · 영화 포스터 퀴즈
 
-**주요 기능**
-- MPU6050 3축 가속도 기반 진동 데이터 수집
-- Offset 보정 및 Filtering을 통한 진동 성분 추출
-- RMS / Peak 기반 진동 특징값 계산
-- NORMAL / WARNING / DANGER 상태 판정
-- Sound Sensor ADC + DMA 연속 데이터 수집
-- HC-05 Bluetooth 기반 STM32 간 양방향 통신
-- OLED / LCD / RGB LED / Buzzer를 이용한 상태 관제
-- DANGER 또는 E-STOP 발생 시 Relay를 통한 모터 안전 정지
+포스터의 일부를 보고 영화 제목을 맞히는 **PySide6** 게임입니다.
+난이도에 따라 포스터를 나누는 방식과 문항별 30초 타이머를 구현하고, 첫 조각에 영화 제목이 노출될 가능성을 줄였습니다.
 
-**담당 역할**
-- MPU6050 센서 제어 및 3축 가속도 데이터 처리
-- 진동 Offset / 중력 성분 제거 및 Noise Filtering
-- 3축 합성 진동값 및 RMS / Peak 계산
-- Threshold / Hysteresis / Persistence 기반 상태 판정 로직 구현
-- 진동 상태와 Relay 정지 기능 통합 및 테스트
+[난이도 설정](https://github.com/ruruo1385/mini_proj_one/blob/main/movie_quiz/features/difficulty.py)　·　[문항 타이머](https://github.com/ruruo1385/mini_proj_one/blob/main/movie_quiz/features/question_timer.py)　·　[기능 통합 PR](https://github.com/ruruo1385/mini_proj_one/pull/3)
 
-**Tech**
-`STM32F411RE` `C` `STM32 HAL` `MPU6050`
-`I2C` `ADC` `DMA` `UART` `HC-05` `Git`
+## 학습 기록
 
----
+**온디바이스 AI SW 개발 과정**　2026년 7월 시작 · 2027년 2월 수료 예정
 
-### [🎬 Movie Poster Quiz](https://github.com/ruruo1385/mini_proj_one)
-
-영화 포스터의 일부분을 보고 제목을 맞히는 PySide6 기반 객관식 퀴즈 게임입니다.
-
-- 난이도별 포스터 분할 크기 적용
-- 제한시간과 점수 시스템 구현
-- 영화 정보 및 이미지 데이터 처리
-- 실행 파일 빌드 및 배포
-
-**Tech**
-`Python` `PySide6`
+[C · 엔디언과 CLI 구현](https://github.com/sonjunho96-03/C_basic)　·　[Python · 코딩 연습](https://github.com/sonjunho96-03/coding_practice)
