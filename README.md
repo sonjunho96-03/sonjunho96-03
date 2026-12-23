@@ -1,62 +1,70 @@
 <img src="./assets/junho.svg" width="100%" alt="Junho Son · Embedded Systems / On-device AI">
 
-**안녕하세요, 손준호입니다.** STM32 기반 펌웨어와 온디바이스 AI를 공부하고 있습니다.<br>
-C로 센서 신호를 처리하고 모터를 제어합니다. Python으로는 장비 상태를 보여 주는 GUI와 웹 대시보드를 만듭니다.
+**안녕하세요, 손준호입니다.** STM32로 센서 신호를 읽고 모터를 제어하는 펌웨어를 개발합니다.<br>
+분류 트레이의 비상정지 로직과 팬의 진동 판정 기능을 구현하고, 실제 장치에서 정지 동작을 확인했습니다.
 
 온디바이스 AI SW 개발 1기 · 2026년 7월 시작 · 2027년 2월 수료 예정
+
+## MASILO · 배송 로봇용 보관함 (진행 중)
+
+한 로봇이 물품을 맡기면 다른 로봇이 나중에 찾아가는 배송 시스템입니다. **보관함 하드웨어와 제어 펌웨어**를 맡고 있습니다.
+
+- **입출고 제어**　보관함 상태에 따라 입고·출고 요청을 처리하는 로직을 구현했습니다. 웹 버튼으로 로봇 도착을 모사하고 보드의 내장 LED로 상태 전환을 확인했습니다.
+- **검증**　중복 명령, 입출고 순서 오류, 통신 끊김과 복구 등을 다룬 PC 모의 시험 21건을 모두 통과했습니다.
+- **다음 단계**　보관함 카메라로 배송 로봇 2종을 구분하고, 인식 결과를 서버에 전송한 뒤 서보모터로 문을 여닫는 동작까지 연동할 계획입니다.
 
 ## Tech Stack
 
 | 분야 | 기술 및 도구 |
 | :--- | :--- |
-| **언어** | `C` `Python` `JavaScript` `SQL` |
-| **임베디드** | `STM32F411RE` `STM32 HAL` `STM32CubeMX` `STM32CubeIDE` |
-| **주변장치 · 인터페이스** | `GPIO` `EXTI` `ADC` `DMA` `TIM` `PWM` `I2C` `UART` |
+| **언어** | `C` `C++` `Python` `JavaScript` `SQL` |
+| **임베디드** | `STM32 (Cortex-M4)` `STM32 HAL` `STM32CubeMX` `STM32CubeIDE` |
+| **주변장치 · 인터페이스** | `GPIO` `EXTI` `ADC` `DMA` `TIM` `PWM` `I²C` `UART` |
 | **통신** | `Bluetooth` `Wi-Fi` `TCP/IP` `소켓 프로그래밍` `MQTT` |
-| **보드 · 컴퓨터 비전** | `Raspberry Pi` `TOPST D3-G` `TOPST AI-G` `OpenCV` `YOLOv8` |
-| **GUI · 웹 · DB** | `PySide6` `HTML` `CSS` `SQLite` |
+| **보드 · 컴퓨터 비전** | `Arduino` `Raspberry Pi` `TOPST` `OpenCV` `YOLOv8` |
+| **GUI · 웹 · DB** | `Qt 6` `Qt Charts` `PySide6` `HTML` `CSS` `SQLite` |
 | **개발 환경** | `Linux` `Git` `GitHub` `CMake` `PyInstaller` |
+
+**C++ · Qt 6 실습**　`Qt Charts`로 시간에 따른 조도·온도·습도 변화를 선 그래프로 표시했습니다.
 
 ## 주요 프로젝트와 담당 업무
 
+### <img src="./assets/control.svg" width="26" height="26" align="top" alt="">  [IoT Vision](https://github.com/Lucas-SJeong/edge-ai-smart-factory) · 스마트 팩토리 비전 검사 및 자동 분류
+
+Jetson Nano의 검사 결과에 따라 제품을 분류하는 시스템입니다. **조작반과 분류 트레이용 STM32 두 대의 펌웨어**를 개발하고 Raspberry Pi의 중앙 제어기와 연동했습니다.
+
+- **조작반**　`STM32 HAL`로 `EXTI` 비상정지 입력, `ADC` 수동 조작, `I²C` LCD 출력을 구현했습니다. Bluetooth로 들어온 명령은 UART 수신 링 버퍼에 저장해 처리했습니다.
+- **분류 장치**　`ESP-01`의 TCP 수신 데이터에서 분류 명령을 추출하고, `TIM4`의 50 Hz PWM으로 `SG90` 서보모터 각도를 제어했습니다.
+- **비상정지**　분류 트레이를 1초간 기울여 두는 동안에도 명령을 읽도록 `HAL_GetTick()`으로 경과 시간을 계산했습니다. 비상정지 버튼을 눌렀을 때 복귀 시간이 지나도 트레이가 그 위치를 유지하는 것을 확인했습니다.
+
+---
+
+### <img src="./assets/signal.svg" width="26" height="26" align="top" alt="">  [VibGuard](https://github.com/wooseokkim1992-byte/firmware_project) · 회전체 진동 분석과 모터 정지
+
+팬의 진동과 소음을 측정하고 위험 상태에서 모터를 정지시키는 시스템입니다. **3축 가속도 센서 드라이버와 진동 상태 판정**을 맡았습니다.
+
+- **신호 처리**　`I²C`로 `MPU6050`의 3축 가속도를 읽고 중력 성분과 오프셋을 보정했습니다. 축별 노이즈를 필터링한 뒤 진동의 실효값(`RMS`)과 최댓값(`Peak`)을 계산했습니다.
+- **상태 판정**　RMS로 정상·경고·위험을 판정하는 상태 머신을 구현했습니다. 경계값 근처에서 경고가 켜졌다 꺼지는 현상을 줄이기 위해 진입과 복귀 기준을 다르게 설정했습니다(히스테리시스).
+- **실물 시험**　팬 받침판을 눌렀다 놓으며 고정 상태에 따라 경고가 달라지는 현상을 재현했습니다. 위험 단계에서 릴레이가 모터 전원을 차단하는 동작도 확인했습니다.
+
+---
+
 ### <img src="./assets/vision.svg" width="26" height="26" align="top" alt="">  [TwinSight](https://github.com/sonjunho96-03/TwinSight) · AI 기반 실습 장비 대여·반납 시스템
 
-Raspberry Pi 5 두 대가 각각 `YOLOv8n`으로 장비 10종을 구분합니다. TOPST D3-G가 `MQTT`로 받은 사진을 AI-G에 보내면 `YOLOv8s`로 수량을 다시 확인합니다.
+Raspberry Pi 5 두 대가 `YOLOv8n`으로 장비 10종을 구분합니다. TOPST D3-G가 `MQTT`로 받은 사진을 AI-G에 보내면 `YOLOv8s`로 수량을 다시 확인합니다. 저는 **웹 화면과 회원별 반납 기한 관리**를 맡았습니다.
 
-- **기획·디자인**　카메라 기반 장비 대여 방식 제안, 팀 로고와 대시보드 디자인
-- **웹 개발**　`Python`과 `JavaScript`로 회원가입·로그인, 검수 목록, 대여 확정 및 반납 화면 구현
-- **DB 공동 구현**　`SQLite` 대여·반납 기록에 회원 정보와 반납 예정일을 연결하고 관리자 화면에서 사용자별 미반납 수량과 연체 일수를 조회하도록 구현
+- **기획·디자인**　카메라 기반 장비 대여 방식을 제안하고 팀 로고와 대시보드를 디자인했습니다.
+- **웹 개발**　`Python`과 `JavaScript`로 회원가입·로그인, 검수 목록, 대여 확정 및 반납 화면을 구현했습니다.
+- **DB 공동 작업**　팀원이 설계한 `SQLite` 대여·반납 기록에 회원 정보와 반납 예정일을 연결했습니다. 관리자 화면에서 회원별 미반납 수량과 연체 일수를 조회할 수 있습니다.
 
 [시연 영상 보기 · 1분 25초](https://github.com/sonjunho96-03/TwinSight/blob/main/docs/media/twinsight-demo.mp4)
 
 ---
 
-### <img src="./assets/control.svg" width="26" height="26" align="top" alt="">  [Smart Factory](https://github.com/Lucas-SJeong/edge-ai-smart-factory) · AI 비전 품질 검사 및 자동 분류
-
-Jetson Nano의 검사 결과에 따라 서보 모터가 제품을 분류합니다. 작업자 조작반과 분류 장치에 들어가는 **STM32F411RE 두 대의 펌웨어**를 맡았습니다.
-
-- **펌웨어 설정**　`STM32CubeMX`로 핀과 주변장치를 설정하고 `C`와 `STM32 HAL`로 두 보드의 제어 로직 구현
-- **조작반**　`HC-06` Bluetooth UART 수신 링 버퍼, `EXTI` 비상 정지 입력, `ADC` 수동 조작 및 `I2C` LCD 출력 구현
-- **분류 장치**　`ESP-01`의 Wi-Fi TCP 수신 데이터에서 분류 명령을 추출하고 `TIM4`의 50 Hz PWM으로 `SG90` 서보 모터 각도 제어
-- **통합 시험**　Raspberry Pi 4의 C 소켓 기반 제어 노드 `T8_CTRL`과 `T8_HMI`·`T8_MOTION`을 연결해 분류 동작과 비상 정지 해제 절차 확인
-
----
-
-### <img src="./assets/signal.svg" width="26" height="26" align="top" alt="">  [회전체 상태 모니터링](https://github.com/wooseokkim1992-byte/firmware_project) · 진동 분석과 모터 정지
-
-제어용 STM32가 진동과 소음(`ADC`·`DMA`)을 측정하고, Bluetooth로 관제용 STM32에 상태를 보냅니다. **진동 센서 드라이버와 상태 판정**을 담당했습니다.
-
-- **센서 제어**　`I2C`로 `MPU6050`의 3축 가속도를 읽고 장착 각도에 따른 중력 성분과 오프셋 보정
-- **신호 처리**　축별 노이즈를 필터링한 뒤 3축 신호를 합성해 진동의 실효값(`RMS`)과 최댓값(`Peak`) 계산
-- **상태 판정**　진동 임계값에 따라 정상·주의·위험을 구분하는 상태 머신 구현. 히스테리시스와 연속 판정 횟수로 전환 조건 조정
-- **통합 시험**　진동 판정 모듈을 릴레이 제어 모듈과 연결해 위험 상태에서 모터가 멈추는지 확인
-
----
-
 ### <img src="./assets/quiz.svg" width="26" height="26" align="top" alt="">  [Movie Poster Quiz](https://github.com/ruruo1385/mini_proj_one) · PySide6 기반 영화 퀴즈
 
-포스터 일부를 보고 여섯 개의 보기에서 영화 제목을 맞히는 `Python` 게임입니다. `PySide6`로 화면을 구성하고 `PyInstaller`로 Windows 실행 파일을 만들었습니다.
+포스터 일부를 보고 여섯 개의 보기에서 영화 제목을 맞히는 `Python` 게임입니다. **난이도별 화면 구성과 시간 제어**를 맡고, `PyInstaller`로 Windows 실행 파일을 만들었습니다.
 
-- **UI·난이도**　난이도 선택 화면과 단계별 포스터 분할 구현 (`4×5` · `7×8` · `10×12`)
-- **시간 제어**　포스터 로딩이 끝난 뒤 `QTimer`를 시작해 문항별 30초 제한시간과 시간 초과 처리
-- **이미지 처리**　첫 조각에서 정답이 드러날 가능성을 줄이기 위해 제목 예상 영역을 피하는 로직 구현
+- **화면 구성**　`PySide6`로 난이도 선택 화면을 만들고, 난이도에 따라 포스터를 4×5, 7×8, 10×12 조각으로 나눴습니다.
+- **시간 제어**　포스터를 불러오는 동안 풀이 시간이 줄어들지 않도록 이미지가 준비된 뒤 `QTimer`를 시작했습니다. 문항마다 30초가 지나면 시간 초과로 처리합니다.
+- **이미지 처리**　첫 조각에 정답이 노출될 가능성을 줄이기 위해 제목이 있을 만한 영역을 우선 피하도록 했습니다.
